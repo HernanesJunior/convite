@@ -1,0 +1,599 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #87ceeb; /* Azul céu */
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Detalhe de fundo: Pista de corrida */
+.race-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-color: #333;
+    border-top: 10px solid #555;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.race-track::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-image: linear-gradient(to right, white 50%, transparent 50%);
+    background-size: 60px 100%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* Carrinhos Animados na Pista */
+.moving-car {
+    position: absolute;
+    font-size: 3rem;
+    z-index: 2; /* Ficam em cima das faixas da pista */
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+
+.car-1 {
+    bottom: 55px; /* Pista de cima */
+    left: -100px;
+    animation: driveRight 6s linear infinite;
+    transform: scaleX(-1); /* Virar para a direita */
+}
+
+.car-2 {
+    bottom: 5px; /* Pista de baixo */
+    right: -100px;
+    animation: driveLeft 5s linear infinite 1s; /* vai para a esquerda */
+}
+
+.car-3 {
+    bottom: 55px; /* Pista de cima */
+    left: -100px;
+    animation: driveRight 8s linear infinite 3.5s;
+    transform: scaleX(-1);
+}
+
+@keyframes driveRight {
+    from { left: -100px; }
+    to { left: 110%; }
+}
+
+@keyframes driveLeft {
+    from { right: -100px; }
+    to { right: 110%; }
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    z-index: 1;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 350px;
+    height: 300px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-10px);
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #1e3a8a; /* Azul escuro vibrante */
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.envelope .front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.envelope .flap {
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 170px solid #dc2626; /* Vermelho fechado */
+    border-bottom: 0px solid transparent;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 0.6s ease 0.4s, z-index 0.2s;
+    z-index: 5;
+}
+
+.envelope .pocket {
+    border-left: 175px solid #2563eb; /* Azul médio */
+    border-right: 175px solid #2563eb;
+    border-bottom: 160px solid #1d4ed8; /* Azul base */
+    border-top: 140px solid transparent;
+    bottom: 0;
+    left: 0;
+    border-radius: 0 0 10px 10px;
+    z-index: 4;
+}
+
+/* Selo estilo bandeira quadriculada no envelope */
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: #fde047; /* Amarelo */
+    border-radius: 50%;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    border: 3px solid #ca8a04;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: opacity 0.3s ease 0.3s;
+}
+
+.envelope-wrapper.open .seal {
+    opacity: 0;
+    display: none;
+}
+
+/* --- LETTER BACKGROUND (SKY, GRASS, ROAD) --- */
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 270px;
+    top: 10px;
+    left: 5%;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease 0.2s, z-index 0.2s;
+    z-index: 3;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #dcf2fd 0%, #dcf2fd 75%, #84cc16 75%, #84cc16 82%, #52525b 82%, #52525b 100%);
+    display: flex;
+    justify-content: center;
+    border: none;
+    padding: 0;
+}
+
+.letter::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-image: linear-gradient(to right, white 50%, transparent 50%);
+    background-size: 25px 100%;
+}
+
+.letter::before {
+    content: '☁️';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 2.5rem;
+    opacity: 0.6;
+    text-shadow: 120px 20px 0 rgba(255,255,255,0.7), 220px 0px 0 rgba(255,255,255,0.6);
+    color: transparent;
+}
+
+/* --- CREAM PLAQUE --- */
+.letter-content {
+    background-color: #fff9e6;
+    border: 3px solid #f59e0b;
+    border-radius: 15px;
+    width: 85%;
+    height: calc(100% - 40px);
+    margin-top: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05), 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 2;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.ribbon {
+    background-color: #fb923c;
+    padding: 2px 15px;
+    border-radius: 8px;
+    margin-top: -20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+    border: 2px solid #fff;
+}
+
+.letter-content h1 {
+    font-family: 'Fredoka', cursive;
+    color: #0ea5e9;
+    font-size: 1.6rem;
+    margin: 0;
+    letter-spacing: 0px;
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+    text-transform: capitalize;
+}
+
+.subtitle {
+    font-family: 'Fredoka', cursive;
+    color: #dc2626;
+    font-size: 1rem;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.details {
+    color: #d97706;
+    font-size: 0.70rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    line-height: 1.1;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border: 2px dashed #fcd34d;
+    border-radius: 12px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+    width: 100%;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.info-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.big-text {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #dc2626;
+    font-family: 'Fredoka', cursive;
+}
+
+.small-text {
+    font-size: 0.55rem;
+    color: #0ea5e9;
+    font-weight: 800;
+    margin-top: -3px;
+    text-transform: uppercase;
+}
+
+.car-icon {
+    font-size: 1.2rem;
+}
+
+.location {
+    margin-bottom: 2px;
+}
+
+.loc-title {
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 900;
+    font-family: 'Fredoka', cursive;
+    margin-bottom: 2px;
+}
+
+.loc-address {
+    color: #d97706;
+    font-size: 0.60rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.action-buttons {
+    margin-top: auto;
+    margin-bottom: -15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.envelope-wrapper.open .action-buttons {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s ease 0.8s, visibility 0s 0.8s;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.btn.primary {
+    background-color: #22c55e; /* Verde Sinal = "GO" */
+    color: white;
+    box-shadow: 0 4px 6px rgba(34, 197, 94, 0.4);
+    border: 2px solid #16a34a;
+}
+
+.btn.primary:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(34, 197, 94, 0.5);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    border: 2px solid #dc2626;
+    color: #dc2626;
+}
+
+.btn.secondary:hover {
+    background-color: #fef2f2;
+}
+
+.instruction {
+    position: absolute;
+    bottom: -50px;
+    width: 100%;
+    text-align: center;
+    color: #1e293b;
+    background: rgba(255,255,255,0.8);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    animation: bounce 2s infinite;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* OPEN STATE */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+    transition: transform 0.6s ease, z-index 0.2s ease 0.6s;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-180px);
+    z-index: 5;
+    transition: transform 0.6s ease 0.6s, z-index 0.2s ease 0.6s;
+}
+
+.envelope-wrapper.open .instruction {
+    display: none;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(1);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 4px solid #facc15;
+}
+
+.modal.hidden .modal-content {
+    transform: scale(0.8);
+}
+
+.modal-content h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #1e3a8a;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.modal-content p {
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.modal-content button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.input-name {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-name:focus {
+    border-color: #2563eb;
+}
+
+.form-group {
+    width: 100%;
+    text-align: left;
+}
+
+.btn-whatsapp {
+    background-color: #25D366 !important; /* Cor do WhatsApp */
+    border-color: #128C7E !important;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128C7E !important;
+}
+
+/* Floating emojis animation */
+.floating-items {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: none;
+}
+
+.envelope-wrapper.open .floating-items {
+    display: block;
+}
+
+.float-item {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUp 3s ease-in infinite;
+    opacity: 0;
+}
+
+.a1 { left: -30px; animation-delay: 1.5s; font-size: 2.5rem; }
+.a2 { left: 10px; animation-delay: 1s; font-size: 2rem; }
+.a3 { left: 45px; animation-delay: 2s; font-size: 2.2rem; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+}
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #facc15;
+    border: 3px solid #ca8a04;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: #fde047;
+}
+
+.music-btn.playing {
+    background: #22c55e;
+    border-color: #16a34a;
+    color: white;
+}
+
+/* Responsividade para Celulares e Telas Pequenas */
+@media screen and (max-width: 480px), screen and (max-height: 650px) {
+    .envelope-wrapper {
+        transform: scale(0.85);
+    }
+    .envelope-wrapper:hover {
+        transform: scale(0.85) translateY(-10px);
+    }
+    .music-btn {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.3rem;
+    }
+}
+
+@media screen and (max-width: 360px), screen and (max-height: 550px) {
+    .envelope-wrapper {
+        transform: scale(0.75);
+    }
+    .envelope-wrapper:hover {
+        transform: scale(0.75) translateY(-8px);
+    }
+    .instruction {
+        bottom: -70px;
+        font-size: 1.1rem;
+    }
+}

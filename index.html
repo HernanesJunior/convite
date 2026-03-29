@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário do Noah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="bg-music" loop autoplay>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Pista de corrida decorativa no fundo -->
+        <div class="race-track">
+            <div class="moving-car car-1">🚙</div>
+            <div class="moving-car car-2">🏎️</div>
+            <div class="moving-car car-3">🚕</div>
+        </div>
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope">
+                <div class="front flap"></div>
+                <div class="front pocket"></div>
+                
+                <!-- Selo de pneu no envelope -->
+                <div class="seal">🏁</div>
+
+                <div class="letter">
+                    <div class="letter-content">
+                        <div class="ribbon">
+                            <h1>Noah</h1>
+                        </div>
+                        <p class="subtitle">2 aninhos</p>
+                        <p class="details">Ligue seus motores e venha comemorar comigo!</p>
+                        
+                        <div class="info-row">
+                            <div class="info-col">
+                                <span class="big-text">18.07</span>
+                                <span class="small-text">sábado</span>
+                            </div>
+                            <div class="car-icon">🚙</div>
+                            <div class="info-col">
+                                <span class="big-text">18:30</span>
+                                <span class="small-text">horas</span>
+                            </div>
+                        </div>
+
+                        <div class="location">
+                            <p class="loc-title">casa da vovó</p>
+                            <p class="loc-address">RUA PANDEIRO, 1765</p>
+                        </div>
+
+                        <div class="action-buttons" style="display: flex; gap: 8px;">
+                            <button id="btn-confirm" class="btn primary" style="padding: 8px 12px; font-size: 0.8rem;">Confirmar</button>
+                            <button id="btn-gifts" class="btn secondary" style="background: white; padding: 8px 12px; font-size: 0.8rem;">Presentes</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Elementos que flutuam ao abrir -->
+                <div class="floating-items">
+                    <div class="float-item a1">🚗</div>
+                    <div class="float-item a2">🏁</div>
+                    <div class="float-item a3">🚦</div>
+                </div>
+            </div>
+            <div class="instruction">Toque no envelope para dar a largada!</div>
+        </div>
+        
+        <!-- Modal de Confirmação -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Pit Stop de Confirmação! 🏆</h2>
+                <p>Para o Noah saber quem vem correr com a gente, por favor deixe seu nome ou nome da sua família abaixo:</p>
+                <div class="form-group">
+                    <input type="text" id="guest-name" placeholder="Ex: Família Silva, João..." class="input-name">
+                </div>
+                <button id="btn-send-whatsapp" class="btn primary btn-whatsapp" style="margin-top: 15px;">Avisar pelo WhatsApp 📱</button>
+                <button id="btn-close" class="btn secondary" style="margin-top: 10px;">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- Modal de Sugestões de Presentes -->
+        <div id="modal-gifts" class="modal hidden">
+            <div class="modal-content">
+                <h2>Caixa de Surpresas! 🎁</h2>
+                <p>Sua presença é o nosso maior presente! Mas se desejar trazer uma lembrancinha, aqui estão algumas dicas:</p>
+                <div style="text-align: left; width: 100%; margin-bottom: 15px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 2px dashed #cbd5e1;">
+                    <p style="margin-bottom: 8px; font-size: 0.95rem; color: #334155;">👕 <strong>Roupinhas:</strong> Tamanho 3 a 4 anos</p>
+                    <p style="margin-bottom: 8px; font-size: 0.95rem; color: #334155;">👞 <strong>Calçados:</strong> Tamanho 23 ou 24</p>
+                    <p style="margin-bottom: 0px; font-size: 0.95rem; color: #334155;">🏎️ <strong>Brinquedos:</strong> Carrinhos, blocos de montar etc.</p>
+                </div>
+                <button id="btn-close-gifts" class="btn primary" style="width: 100%;">Fechar 🏁</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
